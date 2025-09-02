@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <!-- Lokasi dan Icon -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -21,15 +21,14 @@
             android:gravity="center_vertical"
             android:background="@android:color/white">
 
-            <!-- Icon Lokasi -->
+
             <ImageView
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:src="@drawable/location"   <!-- ganti dengan icon lokasi -->
-            android:tint="@android:color/darker_gray"
-            android:layout_marginEnd="8dp"/>
+                android:src="@drawable/location"
+                android:layout_marginEnd="8dp"/>
 
-            <!-- Teks Lokasi -->
+
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -52,27 +51,40 @@
                     android:textColor="@android:color/darker_gray"/>
             </LinearLayout>
 
-            <!-- Icon Notifikasi -->
+
             <ImageView
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:src="@drawable/notifications"   <!-- ganti dengan icon lonceng -->
-            android:tint="@android:color/darker_gray"/>
+                android:src="@drawable/notifications" />
         </LinearLayout>
 
 
-        <!-- Search bar -->
-        <EditText
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="12dp"
-            android:hint="Search in Products..."
-            android:drawableLeft="@drawable/ic_search"
-            android:background="@android:color/darker_gray"
-            android:padding="10dp"
-            android:textSize="14sp"/>
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_rounded"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            >
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/search" ></ImageView>
+            <TextView
+                android:layout_width="320dp"
+                android:layout_height="40dp"
+                android:gravity="center_vertical"
+                android:text="Search in Products..."
+                android:textColor="@android:color/darker_gray"
+                android:textSize="14sp"/>
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/mic" ></ImageView>
+        </LinearLayout>
 
-        <!-- Horizontal scroll filter (Organic, Seasonal, dll) -->
+
+
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -93,8 +105,9 @@
                     <ImageView
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/ic_organic"
+                        android:src="@drawable/barang1"
                         android:background="@drawable/circle_bg"
+                        android:clipToOutline="true"
                         android:scaleType="centerInside"/>
 
                     <TextView
@@ -113,8 +126,9 @@
                     <ImageView
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/ic_organic"
+                        android:src="@drawable/barang2"
                         android:background="@drawable/circle_bg"
+                        android:clipToOutline="true"
                         android:scaleType="centerInside"/>
 
                     <TextView
@@ -132,8 +146,9 @@
                     <ImageView
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/ic_organic"
+                        android:src="@drawable/barang2"
                         android:background="@drawable/circle_bg"
+                        android:clipToOutline="true"
                         android:scaleType="centerInside"/>
 
                     <TextView
@@ -151,8 +166,9 @@
                     <ImageView
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/ic_organic"
+                        android:src="@drawable/barang2"
                         android:background="@drawable/circle_bg"
+                        android:clipToOutline="true"
                         android:scaleType="centerInside"/>
 
                     <TextView
@@ -170,8 +186,9 @@
                     <ImageView
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/ic_organic"
+                        android:src="@drawable/barang2"
                         android:background="@drawable/circle_bg"
+                        android:clipToOutline="true"
                         android:scaleType="centerInside"/>
 
                     <TextView
@@ -189,8 +206,9 @@
                     <ImageView
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/ic_organic"
+                        android:src="@drawable/barang2"
                         android:background="@drawable/circle_bg"
+                        android:clipToOutline="true"
                         android:scaleType="centerInside"/>
 
                     <TextView
@@ -200,56 +218,81 @@
                         android:textSize="12sp"/>
                 </LinearLayout>
 
-                <!-- Tambahkan item lain: Seasonal, Fresh, Vegan -->
+
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- Banner Promo -->
-        <!-- Banner Promo -->
         <HorizontalScrollView
             android:layout_width="match_parent"
-            android:layout_height="160dp"
-            android:layout_marginTop="12dp"
-            android:scrollbars="none">
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:overScrollMode="never">
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp">
+                android:padding="8dp">
 
-                <!-- Banner 1 -->
-                <ImageView
+
+                <androidx.cardview.widget.CardView
                     android:layout_width="300dp"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/banner_promo"
-                    android:scaleType="centerCrop"
+                    android:layout_height="160dp"
                     android:layout_marginEnd="12dp"
-                    android:background="@drawable/bg_banner"/>
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp">
 
-                <!-- Banner 2 -->
-                <ImageView
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/barang1"
+                        android:scaleType="centerCrop"/>
+                </androidx.cardview.widget.CardView>
+
+
+                <androidx.cardview.widget.CardView
                     android:layout_width="300dp"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/banner_promo"
-                    android:scaleType="centerCrop"
-                    android:background="@drawable/bg_banner"/>
+                    android:layout_height="160dp"
+                    android:layout_marginEnd="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/barang2" />
+                </androidx.cardview.widget.CardView>
+
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="300dp"
+                    android:layout_height="160dp"
+                    android:layout_marginEnd="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/barang1"
+                        android:scaleType="centerCrop"/>
+                </androidx.cardview.widget.CardView>
+
             </LinearLayout>
         </HorizontalScrollView>
 
-
-        <!-- Categories -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:orientation="horizontal"
-            android:gravity="space_between">
+            >
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingRight="250dp"
                 android:text="Categories"
                 android:textSize="16sp"
                 android:textStyle="bold"/>
@@ -257,11 +300,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="See All"
-                android:textColor="@color/blue"/>
-        </LinearLayout>
 
-        <!-- Grid Categories -->
+                android:text="See All"
+                android:textColor="@android:color/darker_gray"/>
+        </LinearLayout>
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -280,8 +322,12 @@
                 <ImageView
                     android:layout_width="60dp"
                     android:layout_height="60dp"
-                    android:src="@drawable/ic_discount"
-                    android:background="@drawable/circle_bg"/>
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop"
+
+                    />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -289,22 +335,175 @@
                     android:text="Discounts"
                     android:textSize="12sp"/>
             </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
 
-            <!-- Tambahkan item lain: Fruits, Meat, Fish, dll -->
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop"></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discounts"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop"></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discounts"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop"></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discounts"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop"></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discounts"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop"></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discounts"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop" ></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discounts"
+                    android:textSize="12sp"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/barang1"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_rounded"
+                    android:scaleType="centerCrop" ></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discounts"
+                    android:textSize="12sp"/>
+            </LinearLayout>
         </GridLayout>
 
-        <!-- Recipes Section -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:orientation="horizontal"
-            android:gravity="space_between">
+            >
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Recipes"
+                android:paddingRight="270dp"
                 android:textSize="16sp"
                 android:textStyle="bold"/>
 
@@ -312,10 +511,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="See All"
-                android:textColor="@color/blue"/>
+                android:textColor="@android:color/darker_gray"/>
         </LinearLayout>
 
-        <!-- Horizontal Recipes -->
+
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -336,14 +535,151 @@
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:src="@drawable/recipe1"
+                        android:src="@drawable/barang1"
                         android:scaleType="centerCrop"/>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Tambahkan recipe lain -->
-            </LinearLayout>
-        </HorizontalScrollView>
+                <androidx.cardview.widget.CardView
+                    android:layout_width="220dp"
+                    android:layout_height="160dp"
+                    android:layout_marginRight="12dp"
+                    app:cardCornerRadius="12dp">
 
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/barang2"
+                        android:scaleType="centerCrop"/>
+                </androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView
+                    android:layout_width="220dp"
+                    android:layout_height="160dp"
+                    android:layout_marginRight="12dp"
+                    app:cardCornerRadius="12dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/barang1"
+                        android:scaleType="centerCrop"/>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+
+        </HorizontalScrollView>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:background="@android:color/white"
+            android:gravity="center"
+            android:layout_marginTop="5dp"
+
+            >
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/home"></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Home"
+                    android:textColor="@android:color/darker_gray"
+                    android:textSize="10sp"></TextView>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/discover"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discover"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/darker_gray"
+                    />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/cart"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cart"
+                    android:textSize="10sp"></TextView>
+
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/order"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Order"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/darker_gray"
+                    />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/me"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Me"
+                    android:textSize="10sp"
+                    android:textColor="@android:color/darker_gray"
+                    />
+            </LinearLayout>
+
+        </LinearLayout>
     </LinearLayout>
 
 </ScrollView>
